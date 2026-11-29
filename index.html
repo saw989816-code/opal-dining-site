@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11120e">
+  <meta name="description" content="A modern chef's table for thoughtful food, honest fire, and seasonal ingredients. Explore our menu and cooking approach.">
+  <title>Opal Dining | World Cuisine</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #11120e;
+      --panel: #191b15;
+      --panel-light: #22241c;
+      --olive: #777b48;
+      --olive-light: #a4a676;
+      --brass: #c5a15a;
+      --cream: #f1ecdf;
+      --muted: #aaa99d;
+      --line: rgba(241, 236, 223, .14);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    button, input, select { font: inherit; }
+    button, a, input, select { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--brass);
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, .dish-name { font-family: var(--serif); font-weight: 400; }
+    h2 { margin-bottom: 14px; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; }
+    .section-intro { max-width: 610px; margin-bottom: 38px; color: var(--muted); }
+
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: rgba(17, 18, 14, .94);
+      backdrop-filter: blur(12px);
+    }
+    .nav-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid var(--brass);
+      border-radius: 50%;
+      color: var(--brass);
+      font-family: var(--serif);
+      font-size: 1.15rem;
+    }
+    .brand-name { font-family: var(--serif); font-size: 1.05rem; letter-spacing: .07em; }
+    .brand-name small { display: block; color: var(--muted); font: 600 .58rem var(--sans); letter-spacing: .19em; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { color: var(--muted); font-size: .86rem; text-decoration: none; }
+    .nav-links a:hover { color: var(--cream); }
+    .nav-links .nav-book { color: var(--brass); }
+    .nav-links .nav-share {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--brass);
+      font-size: .86rem;
+      cursor: pointer;
+    }
+    .nav-links .nav-share:hover { color: var(--cream); }
+    .nav-toggle {
+      display: none;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--cream);
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: min(700px, calc(100svh - 76px));
+      align-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(17,18,14,.96) 0%, rgba(17,18,14,.83) 45%, rgba(17,18,14,.3) 100%),
+        linear-gradient(0deg, rgba(17,18,14,.58), transparent 50%),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85") center 48% / cover;
+    }
+    .hero-content { max-width: 660px; padding-block: 92px; }
+    .hero h1 { max-width: 650px; margin-bottom: 20px; font-size: clamp(3.2rem, 8vw, 6.7rem); line-height: .98; letter-spacing: -.04em; }
+    .hero h1 span { color: var(--brass); font-style: italic; }
+    .hero-copy { max-width: 490px; margin-bottom: 30px; color: #d1cec1; font-size: 1.05rem; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 21px;
+      border: 1px solid var(--brass);
+      border-radius: 3px;
+      background: var(--brass);
+      color: var(--ink);
+      font-size: .83rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .button:hover { background: transparent; color: var(--brass); }
+    .button-quiet { background: transparent; color: var(--brass); }
+    .hero-note { display: inline-block; margin-left: 18px; color: var(--muted); font-size: .82rem; }
+
+    section { padding-block: 94px; }
+    .menu-section { background: #151610; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 34px; }
+    .section-heading .section-intro { margin-bottom: 0; }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 26px; }
+    .menu-tools { display: grid; grid-template-columns: minmax(220px, 1fr) auto; gap: 16px; align-items: end; margin-bottom: 16px; }
+    .search-field { display: grid; gap: 7px; color: #dedacc; font-size: .79rem; }
+    .import-controls { display: flex; flex-wrap: wrap; gap: 9px; }
+    .import-controls .button { min-height: 44px; }
+    .import-help { margin: 0 0 7px; color: var(--muted); font-size: .76rem; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+    .catalog-status { min-height: 1.5em; margin: 0 0 14px; color: var(--muted); font-size: .78rem; }
+    .results-count { margin: 0 0 14px; color: var(--olive-light); font-size: .8rem; }
+    .load-more { display: flex; margin: 28px auto 0; }
+    .load-more[hidden] { display: none; }
+    .filter-button {
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-button[aria-pressed="true"], .filter-button:hover {
+      border-color: var(--olive-light);
+      background: var(--olive);
+      color: white;
+    }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .dish-card {
+      display: flex;
+      min-height: 310px;
+      flex-direction: column;
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+    .dish-photo {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      margin: 0 0 19px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #292b21, #171812);
+    }
+    .dish-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .dish-photo img[hidden] { display: none; }
+    .photo-caption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 24px 10px 8px;
+      background: linear-gradient(transparent, rgba(0,0,0,.82));
+      color: #eee9dc;
+      font-size: .65rem;
+      line-height: 1.35;
+    }
+    .photo-caption a { color: #f0d99f; text-decoration: none; }
+    .photo-caption a:hover { text-decoration: underline; }
+    .dish-top { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+    .dish-name { margin-bottom: 8px; font-size: 1.55rem; line-height: 1.2; }
+    .dish-category { color: var(--olive-light); font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .price { color: var(--brass); white-space: nowrap; }
+    .dish-description { margin: 10px 0 18px; color: var(--muted); font-size: .9rem; }
+    .dish-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tag { padding: 4px 8px; border: 1px solid var(--line); color: #c6c3b6; font-size: .7rem; }
+    details { margin-top: auto; border-top: 1px solid var(--line); }
+    summary { padding-top: 15px; color: var(--brass); font-size: .81rem; cursor: pointer; }
+    .process { padding: 13px 0 2px; color: var(--muted); font-size: .83rem; }
+    .process strong { color: var(--cream); }
+    .menu-note { margin: 24px 0 0; color: var(--muted); font-size: .79rem; }
+
+    .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .method-copy { max-width: 530px; }
+    .method-copy p:not(.eyebrow) { color: var(--muted); }
+    .method-steps { border-top: 1px solid var(--line); }
+    .method-step { display: grid; grid-template-columns: 50px 1fr; gap: 18px; padding: 19px 0; border-bottom: 1px solid var(--line); }
+    .step-number { color: var(--brass); font-family: var(--serif); font-size: 1.5rem; }
+    .method-step h3 { margin: 0 0 4px; font-size: .98rem; }
+    .method-step p { margin: 0; color: var(--muted); font-size: .86rem; }
+
+    .fire-section { background: var(--panel); }
+    .fire-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 34px 0; }
+    .fire-card { padding: 24px; border: 1px solid var(--line); background: rgba(0,0,0,.12); }
+    .heat-mark { display: inline-block; width: 34px; height: 3px; margin-bottom: 15px; background: var(--brass); }
+    .heat-mark.medium { width: 24px; background: var(--olive-light); }
+    .heat-mark.low { width: 14px; background: #8e9270; }
+    .fire-card h3 { margin-bottom: 7px; font-family: var(--serif); font-size: 1.45rem; font-weight: 400; }
+    .fire-card p { margin-bottom: 0; color: var(--muted); font-size: .86rem; }
+    .safety {
+      padding: 22px 24px;
+      border-left: 3px solid var(--brass);
+      background: rgba(197,161,90,.08);
+      color: #d1cec1;
+      font-size: .88rem;
+    }
+    .safety strong { color: var(--brass); }
+
+    .booking { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
+    .booking-copy p:not(.eyebrow) { max-width: 410px; color: var(--muted); }
+    .booking-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 26px; border: 1px solid var(--line); background: var(--panel); }
+    .field { display: grid; gap: 7px; }
+    .field-full { grid-column: 1 / -1; }
+    label { color: #dedacc; font-size: .79rem; }
+    input, select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: #11120e;
+      color: var(--cream);
+    }
+    input::placeholder { color: #747468; }
+    .form-note, .form-status { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .77rem; }
+    .form-status { color: var(--olive-light); }
+    .booking-form .button { justify-self: start; }
+
+    footer { padding-block: 27px; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+    .footer-row p { margin: 0; }
+    .share-status {
+      position: fixed;
+      z-index: 10;
+      bottom: 20px;
+      left: 50%;
+      max-width: calc(100vw - 32px);
+      padding: 12px 16px;
+      transform: translateX(-50%);
+      border: 1px solid var(--brass);
+      border-radius: 3px;
+      background: var(--panel);
+      box-shadow: 0 8px 28px rgba(0,0,0,.35);
+      color: var(--cream);
+      font-size: .84rem;
+    }
+    .share-status[hidden] { display: none; }
+
+    @media (max-width: 800px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .method-grid, .booking { grid-template-columns: 1fr; gap: 32px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      section { padding-block: 72px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .nav-row { min-height: 68px; }
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 16px 16px;
+        border-bottom: 1px solid var(--line);
+        background: var(--ink);
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 4px; }
+      .nav-links .nav-share { padding: 12px 4px; text-align: left; }
+      .hero { min-height: 600px; background-position: 58% center; }
+      .hero-content { padding-block: 70px; }
+      .hero-note { display: block; margin: 15px 0 0; }
+      .menu-tools { grid-template-columns: 1fr; }
+      .menu-grid, .fire-grid { grid-template-columns: 1fr; }
+      .dish-card { min-height: 0; }
+      .booking-form { grid-template-columns: 1fr; padding: 20px; }
+      .field-full, .form-note, .form-status { grid-column: auto; }
+      .footer-row { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="#home" aria-label="Opal Dining home">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span class="brand-name">OPAL DINING<small>WORLD CUISINE</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
+      <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <a href="#menu">Our menu</a>
+        <a href="#method">Our method</a>
+        <a href="#fire">Fire guide</a>
+        <a class="nav-book" href="#book">Book a table</a>
+        <button class="nav-share" id="share-button" type="button">Share</button>
+      </nav>
+    </div>
+  </header>
+  <p class="share-status" id="share-status" role="status" aria-live="polite" hidden></p>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-content">
+        <p class="eyebrow">Seasonal cooking · honest fire</p>
+        <h1>Where flame meets <span>finesse.</span></h1>
+        <p class="hero-copy">A chef-led table built around thoughtful ingredients, patient technique, and the simple pleasure of a meal made well.</p>
+        <a class="button" href="#menu">Explore the menu</a>
+        <span class="hero-note">A little smoke. A lot of care.</span>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">National &amp; international plates</p>
+            <h2>Dishes around the world</h2>
+          </div>
+          <p class="section-intro">Explore a growing collection of dishes from around the world. Search by dish or cuisine, then filter by course.</p>
+        </div>
+        <div class="menu-tools">
+          <label class="search-field" for="menu-search">Search dishes or cuisines
+            <input id="menu-search" type="search" placeholder="Try sushi, India, or dessert" autocomplete="off">
+          </label>
+          <div class="import-controls">
+            <label class="button button-quiet" for="dish-import">Import JSON</label>
+            <input class="visually-hidden" id="dish-import" type="file" accept=".json,application/json" aria-label="Import dish catalog from JSON">
+            <button class="button button-quiet" id="export-dishes" type="button">Export JSON</button>
+          </div>
+        </div>
+        <p class="import-help">JSON can be an array or an object with a <code>dishes</code> array. Each dish needs <code>name</code>, <code>cuisine</code>, and <code>description</code>; <code>category</code> is optional (starter, main, dessert, or other). Optional fields: photoSearch, price, tags, ingredients, and process.</p>
+        <p class="import-help">Dish photos load from Wikimedia Commons as you browse. Each photo links to its source and license; use <code>photoSearch</code> in JSON to refine image matches.</p>
+        <p class="catalog-status" id="catalog-status" role="status" aria-live="polite">Import up to 10,000 dishes. Imports replace the current catalog and are saved in this browser when storage is available. Export a backup anytime.</p>
+        <div class="filters" role="group" aria-label="Filter menu by course">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All plates</button>
+          <button class="filter-button" type="button" data-filter="starter" aria-pressed="false">To begin</button>
+          <button class="filter-button" type="button" data-filter="main" aria-pressed="false">Main course</button>
+          <button class="filter-button" type="button" data-filter="dessert" aria-pressed="false">Something sweet</button>
+          <button class="filter-button" type="button" data-filter="other" aria-pressed="false">Other</button>
+        </div>
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+        <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+        <button class="button button-quiet load-more" id="load-more" type="button" hidden>Show more dishes</button>
+        <p class="menu-note">These international entries are introductory descriptions, not complete recipes. Verify ingredients, preparation, allergens, and local pricing before serving.</p>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="wrap method-grid">
+        <div class="method-copy">
+          <p class="eyebrow">Good food, no shortcuts</p>
+          <h2>A process worth tasting.</h2>
+          <p>Great cooking is more than a recipe. We begin with ingredients at their best, prepare the station before the heat goes on, and give every plate the time and attention it needs.</p>
+          <p>Our kitchen works cleanly, seasons in stages, and tastes as it goes. The result is food that feels generous, balanced, and unmistakably alive.</p>
+          <a class="button button-quiet" href="#fire">See our fire guide</a>
+        </div>
+        <div class="method-steps" aria-label="Our cooking process">
+          <article class="method-step"><span class="step-number">01</span><div><h3>Choose with care</h3><p>Build the menu around fresh, seasonal produce and quality ingredients.</p></div></article>
+          <article class="method-step"><span class="step-number">02</span><div><h3>Prep before the flame</h3><p>Wash, measure, chop, and organize tools before heating the pan or grill.</p></div></article>
+          <article class="method-step"><span class="step-number">03</span><div><h3>Control the heat</h3><p>Match the flame to the food; steady heat gives you control and even cooking.</p></div></article>
+          <article class="method-step"><span class="step-number">04</span><div><h3>Taste, rest, and serve</h3><p>Check seasoning and doneness, rest where needed, then serve promptly.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fire-section" id="fire">
+      <div class="wrap">
+        <p class="eyebrow">Respect the flame</p>
+        <h2>Fire, under control.</h2>
+        <p class="section-intro">Use the smallest heat that does the job. A calm, consistent flame is easier to control and helps ingredients cook evenly.</p>
+        <div class="fire-grid">
+          <article class="fire-card"><span class="heat-mark low" aria-hidden="true"></span><h3>Low · gentle</h3><p>For melting, keeping warm, and slow simmering. Look for a quiet bubble, not a rolling boil.</p></article>
+          <article class="fire-card"><span class="heat-mark medium" aria-hidden="true"></span><h3>Medium · steady</h3><p>For sautéing vegetables and everyday pan cooking. Adjust if food browns too quickly.</p></article>
+          <article class="fire-card"><span class="heat-mark" aria-hidden="true"></span><h3>High · brief</h3><p>For preheating and quick searing. Stay at the stove, keep flammables away, and lower heat when finished.</p></article>
+        </div>
+        <aside class="safety"><strong>Kitchen safety:</strong> Never leave an active burner or grill unattended. Keep sleeves, towels, and packaging away from flame; turn handles inward. If a pan catches fire, do not use water. If it is not immediately safe to act, leave, alert others, and call your local emergency number. Use only a suitable, rated fire extinguisher if trained.</aside>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="wrap booking">
+        <div class="booking-copy">
+          <p class="eyebrow">Your place at the table</p>
+          <h2>Make an evening of it.</h2>
+          <p>Share a meal, take your time, and let us do the cooking. Send a booking request and our team will be in touch to confirm.</p>
+          <p><strong style="color:var(--brass)">Hours</strong><br>Tuesday–Sunday · 5:00 pm–10:00 pm<br>Closed Monday</p>
+        </div>
+        <form class="booking-form" id="booking-form">
+          <div class="field"><label for="guest-name">Your name</label><input id="guest-name" name="name" autocomplete="name" placeholder="Name" required></div>
+          <div class="field"><label for="guest-email">Email address</label><input id="guest-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+          <div class="field"><label for="booking-date">Date</label><input id="booking-date" name="date" type="date" required></div>
+          <div class="field"><label for="guest-count">Guests</label><select id="guest-count" name="guests"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option></select></div>
+          <button class="button field-full" type="submit">Request a table</button>
+          <p class="form-note">Demo form: connect it to your booking service or server to receive real reservations.</p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <p>© <span id="year"></span> Opal Dining</p>
+      <p>Good ingredients. Thoughtful cooking. A table for everyone.</p>
+    </div>
+  </footer>
+
+  <script>
+    const sampleDishes = [
+      {
+        name: "Charred sourdough", cuisine: "House menu", category: "starter", label: "To begin", price: "$9",
+        photoSearch: "grilled sourdough bread",
+        description: "Grilled country bread, whipped cultured butter, smoked sea salt.",
+        ingredients: "Country sourdough, cultured butter, olive oil, smoked sea salt.",
+        tags: ["Vegetarian", "Medium heat"],
+        process: "Brush bread lightly with olive oil. Grill over medium-high heat until marked on both sides. Serve with softened butter and a pinch of smoked salt."
+      },
+      {
+        name: "Olive & tomato salad", cuisine: "House menu", category: "starter", label: "To begin", price: "$14",
+        photoSearch: "tomato olive salad",
+        description: "Ripe tomatoes, briny olives, torn basil, sherry vinaigrette.",
+        ingredients: "Ripe tomatoes, olives, fresh basil, sherry vinegar, extra-virgin olive oil, sea salt.",
+        tags: ["Vegan", "No flame"],
+        process: "Cut tomatoes just before serving and season with salt. Whisk sherry vinegar with olive oil, fold through olives and basil, then dress the tomatoes lightly."
+      },
+      {
+        name: "Golden squash soup", cuisine: "House menu", category: "starter", label: "To begin", price: "$13",
+        photoSearch: "butternut squash soup",
+        description: "Slow-roasted squash, warm spices, toasted pumpkin seeds.",
+        ingredients: "Seasonal squash, vegetable stock, warm spices, pumpkin seeds, olive oil.",
+        tags: ["Vegan", "Low heat"],
+        process: "Roast squash until tender and caramelized. Blend with warm vegetable stock and spices until smooth; gently reheat on low and finish with toasted seeds."
+      },
+      {
+        name: "Brass-pan chicken", cuisine: "House menu", category: "main", label: "Main course", price: "$28",
+        photoSearch: "roast chicken",
+        description: "Crisp-skinned chicken, pan jus, lemon, market greens.",
+        ingredients: "Chicken, lemon, market greens, olive oil, pan jus, salt, black pepper.",
+        tags: ["Gluten-free", "Medium heat"],
+        process: "Pat chicken dry and season. Sear skin-side down in a preheated pan, then finish cooking gently until the thickest part reaches a safe internal temperature of 165°F / 74°C. Rest before serving with pan jus and lemon."
+      },
+      {
+        name: "Olive oil gnocchi", cuisine: "House menu", category: "main", label: "Main course", price: "$24",
+        photoSearch: "potato gnocchi",
+        description: "Pillowy potato gnocchi, brown butter, sage, aged cheese.",
+        ingredients: "Potato gnocchi, butter, fresh sage, aged cheese, sea salt.",
+        tags: ["Vegetarian", "Medium heat"],
+        process: "Boil gnocchi until they float, then drain. Brown butter over medium heat until nutty, add sage, and toss the gnocchi gently. Finish with aged cheese."
+      },
+      {
+        name: "Brass & bitter chocolate", cuisine: "House menu", category: "dessert", label: "Something sweet", price: "$12",
+        photoSearch: "dark chocolate dessert",
+        description: "Dark chocolate crémeux, olive oil, flaky salt, seasonal fruit.",
+        ingredients: "Dark chocolate, cream, extra-virgin olive oil, flaky salt, seasonal fruit.",
+        tags: ["Vegetarian", "Low heat"],
+        process: "Warm cream gently without boiling and pour over chopped chocolate. Stir until glossy, chill until set, and serve with a few drops of olive oil, fruit, and flaky salt."
+      },
+      {
+        name: "Sushi", cuisine: "Japan", category: "main",
+        description: "Seasoned rice paired with fresh fish or vegetables, served with soy, ginger, and wasabi."
+      },
+      {
+        name: "Pad Thai", cuisine: "Thailand", category: "main",
+        description: "Stir-fried rice noodles with tamarind, egg, tofu or prawns, peanuts, and lime."
+      },
+      {
+        name: "Butter chicken", cuisine: "India", category: "main",
+        description: "Tandoor-style chicken in a gently spiced tomato, butter, and cream sauce."
+      },
+      {
+        name: "Tacos al pastor", cuisine: "Mexico", category: "main",
+        description: "Marinated pork, pineapple, onion, and cilantro served in warm corn tortillas."
+      },
+      {
+        name: "Phở", cuisine: "Vietnam", category: "main",
+        description: "Aromatic broth with rice noodles, herbs, lime, and thinly sliced beef or chicken."
+      },
+      {
+        name: "Jollof rice", cuisine: "West Africa", category: "main",
+        description: "Rice cooked in a seasoned tomato and pepper base, often served with vegetables or protein."
+      },
+      {
+        name: "Misir wot with injera", cuisine: "Ethiopia", category: "main",
+        description: "Slow-cooked spiced lentils served with tangy, fermented teff flatbread."
+      },
+      {
+        name: "Chicken tagine", cuisine: "Morocco", category: "main",
+        description: "Slow-braised chicken with preserved lemon, olives, and fragrant spices."
+      },
+      {
+        name: "Paella", cuisine: "Spain", category: "main",
+        description: "Saffron-scented rice cooked with vegetables and a choice of seafood or meat."
+      },
+      {
+        name: "Ratatouille", cuisine: "France", category: "main",
+        description: "A Provençal medley of eggplant, zucchini, peppers, tomato, and herbs."
+      },
+      {
+        name: "Pierogi", cuisine: "Poland", category: "main",
+        description: "Tender filled dumplings, commonly served with potato, cheese, onion, or sauerkraut."
+      },
+      {
+        name: "Ceviche", cuisine: "Peru", category: "starter",
+        description: "Fresh fish cured with citrus and served with onion, cilantro, and chile."
+      },
+      {
+        name: "Feijoada", cuisine: "Brazil", category: "main",
+        description: "A hearty black bean stew traditionally served with rice and bright accompaniments."
+      },
+      {
+        name: "Kimchi jjigae", cuisine: "South Korea", category: "main",
+        description: "A warming stew of aged kimchi, tofu, and vegetables in a savory broth."
+      },
+      {
+        name: "Xiaolongbao", cuisine: "China", category: "starter",
+        description: "Delicate steamed soup dumplings, traditionally filled with pork and savory broth."
+      },
+      {
+        name: "Moussaka", cuisine: "Greece", category: "main",
+        description: "Layered eggplant and spiced meat topped with a creamy baked sauce."
+      },
+      {
+        name: "Laksa", cuisine: "Malaysia", category: "main",
+        description: "A fragrant noodle soup with a rich, spiced coconut or tamarind broth."
+      },
+      {
+        name: "Arepas", cuisine: "Venezuela", category: "main",
+        description: "Golden corn cakes split and filled with cheese, beans, avocado, or shredded meat."
+      },
+      {
+        name: "Chicken adobo", cuisine: "Philippines", category: "main",
+        description: "Chicken braised in a savory balance of vinegar, soy, garlic, and pepper."
+      },
+      {
+        name: "Koshari", cuisine: "Egypt", category: "main",
+        description: "A comforting mix of rice, lentils, pasta, chickpeas, and spiced tomato sauce."
+      },
+      {
+        name: "Empanadas", cuisine: "Argentina", category: "starter",
+        description: "Baked or fried pastry pockets with seasoned beef, vegetables, or cheese."
+      },
+      {
+        name: "Bibimbap", cuisine: "South Korea", category: "main",
+        description: "Rice topped with colorful vegetables, egg, and gochujang to mix at the table."
+      },
+      {
+        name: "Tom yum", cuisine: "Thailand", category: "starter",
+        description: "A bright hot-and-sour soup with lemongrass, lime, herbs, and mushrooms or prawns."
+      },
+      {
+        name: "Baklava", cuisine: "Turkey", category: "dessert",
+        description: "Crisp layers of pastry with nuts and fragrant syrup."
+      },
+      {
+        name: "Tiramisu", cuisine: "Italy", category: "dessert",
+        description: "Coffee-soaked biscuits layered with mascarpone cream and cocoa."
+      },
+      {
+        name: "Mango sticky rice", cuisine: "Thailand", category: "dessert",
+        description: "Sweet coconut sticky rice served with ripe mango."
+      },
+      {
+        name: "Churros", cuisine: "Spain", category: "dessert",
+        description: "Crisp fried dough dusted with sugar, often served with thick chocolate."
+      },
+      {
+        name: "Ramen", cuisine: "Japan", category: "main",
+        description: "Wheat noodles in a deeply flavored broth with toppings such as egg, scallions, and pork."
+      },
+      {
+        name: "Tempura", cuisine: "Japan", category: "starter",
+        description: "Lightly battered seafood or vegetables fried until crisp."
+      },
+      {
+        name: "Okonomiyaki", cuisine: "Japan", category: "main",
+        description: "A savory cabbage pancake cooked on a griddle and finished with sauce."
+      },
+      {
+        name: "Mapo tofu", cuisine: "China", category: "main",
+        description: "Silken tofu in a savory, spicy sauce with fermented bean and Sichuan pepper."
+      },
+      {
+        name: "Peking duck", cuisine: "China", category: "main",
+        description: "Crisp-skinned roast duck traditionally served with thin pancakes and condiments."
+      },
+      {
+        name: "Chow mein", cuisine: "China", category: "main",
+        description: "Stir-fried noodles with vegetables and a choice of meat or tofu."
+      },
+      {
+        name: "Hainanese chicken rice", cuisine: "Singapore", category: "main",
+        description: "Poached chicken with fragrant rice, chili sauce, and ginger."
+      },
+      {
+        name: "Char kway teow", cuisine: "Singapore", category: "main",
+        description: "Smoky stir-fried flat rice noodles with egg, greens, and savory sauce."
+      },
+      {
+        name: "Nasi lemak", cuisine: "Malaysia", category: "main",
+        description: "Coconut rice served with sambal, peanuts, anchovies, cucumber, and egg."
+      },
+      {
+        name: "Rendang", cuisine: "Indonesia", category: "main",
+        description: "Beef slowly braised with coconut milk and a fragrant spice paste."
+      },
+      {
+        name: "Nasi goreng", cuisine: "Indonesia", category: "main",
+        description: "Indonesian-style fried rice with sweet-savory seasoning and optional egg."
+      },
+      {
+        name: "Satay", cuisine: "Indonesia", category: "starter",
+        description: "Grilled skewers served with a rich peanut sauce."
+      },
+      {
+        name: "Bánh mì", cuisine: "Vietnam", category: "main",
+        description: "A crisp baguette filled with savory ingredients, pickled vegetables, and herbs."
+      },
+      {
+        name: "Bún bò Huế", cuisine: "Vietnam", category: "main",
+        description: "A central Vietnamese noodle soup with a fragrant, gently spicy broth."
+      },
+      {
+        name: "Som tam", cuisine: "Thailand", category: "starter",
+        description: "A bright, crunchy green papaya salad with lime, chili, and savory dressing."
+      },
+      {
+        name: "Thai green curry", cuisine: "Thailand", category: "main",
+        description: "A fragrant coconut curry with green herbs, vegetables, and a choice of protein."
+      },
+      {
+        name: "Massaman curry", cuisine: "Thailand", category: "main",
+        description: "A mild, aromatic curry with potatoes, peanuts, and warming spices."
+      },
+      {
+        name: "Dal makhani", cuisine: "India", category: "main",
+        description: "Slow-simmered black lentils finished with butter and gentle spices."
+      },
+      {
+        name: "Masala dosa", cuisine: "India", category: "main",
+        description: "A crisp fermented rice-and-lentil crepe filled with spiced potato."
+      },
+      {
+        name: "Rogan josh", cuisine: "India", category: "main",
+        description: "A Kashmiri-style slow-cooked curry with aromatic spices."
+      },
+      {
+        name: "Chole bhature", cuisine: "India", category: "main",
+        description: "Spiced chickpeas served with fluffy fried bread."
+      },
+      {
+        name: "Pani puri", cuisine: "India", category: "starter",
+        description: "Crisp hollow shells filled with tangy, spiced water and savory fillings."
+      },
+      {
+        name: "Hyderabadi biryani", cuisine: "India", category: "main",
+        description: "Fragrant layered rice cooked with spices and vegetables or marinated meat."
+      },
+      {
+        name: "Nihari", cuisine: "Pakistan", category: "main",
+        description: "A slow-cooked, richly spiced stew traditionally served with flatbread."
+      },
+      {
+        name: "Ema datshi", cuisine: "Bhutan", category: "main",
+        description: "A comforting chili and cheese dish, often served with rice."
+      },
+      {
+        name: "Momo", cuisine: "Nepal", category: "starter",
+        description: "Steamed dumplings filled with vegetables or meat and served with dipping sauce."
+      },
+      {
+        name: "Mandu", cuisine: "South Korea", category: "starter",
+        description: "Korean dumplings filled with vegetables, tofu, or meat."
+      },
+      {
+        name: "Japchae", cuisine: "South Korea", category: "main",
+        description: "Stir-fried glass noodles with vegetables and a lightly sweet soy seasoning."
+      },
+      {
+        name: "Tteokbokki", cuisine: "South Korea", category: "main",
+        description: "Chewy rice cakes simmered in a bold, savory chili sauce."
+      },
+      {
+        name: "Fish and chips", cuisine: "United Kingdom", category: "main",
+        description: "Battered fish with golden chips, traditionally served with lemon or vinegar."
+      },
+      {
+        name: "Shepherd's pie", cuisine: "United Kingdom", category: "main",
+        description: "Seasoned lamb and vegetables baked beneath a layer of mashed potato."
+      },
+      {
+        name: "Full English breakfast", cuisine: "United Kingdom", category: "main",
+        description: "A hearty breakfast plate with eggs, toast, beans, and a choice of accompaniments."
+      },
+      {
+        name: "Goulash", cuisine: "Hungary", category: "main",
+        description: "A paprika-scented stew with meat, vegetables, and a rich broth."
+      },
+      {
+        name: "Wiener schnitzel", cuisine: "Austria", category: "main",
+        description: "A thin breaded cutlet cooked until golden and served with lemon."
+      },
+      {
+        name: "Spaghetti carbonara", cuisine: "Italy", category: "main",
+        description: "Pasta tossed with egg, hard cheese, black pepper, and cured pork."
+      },
+      {
+        name: "Neapolitan pizza", cuisine: "Italy", category: "main",
+        description: "A soft-centered, blistered-crust pizza with tomato, mozzarella, and basil."
+      },
+      {
+        name: "Lasagna", cuisine: "Italy", category: "main",
+        description: "Layers of pasta, sauce, and cheese baked until tender and golden."
+      },
+      {
+        name: "Borscht", cuisine: "Ukraine", category: "main",
+        description: "A vivid beet soup served warm or chilled, often with herbs and sour cream."
+      },
+      {
+        name: "Swedish meatballs", cuisine: "Sweden", category: "main",
+        description: "Seasoned meatballs served with creamy gravy and traditional accompaniments."
+      },
+      {
+        name: "Smørrebrød", cuisine: "Denmark", category: "starter",
+        description: "Open-faced rye sandwiches finished with fresh, savory toppings."
+      },
+      {
+        name: "Bacalhau à Brás", cuisine: "Portugal", category: "main",
+        description: "Shredded salt cod with potato, onion, and softly set egg."
+      },
+      {
+        name: "Spanakopita", cuisine: "Greece", category: "starter",
+        description: "Crisp pastry filled with spinach, herbs, and feta."
+      },
+      {
+        name: "Bunny chow", cuisine: "South Africa", category: "main",
+        description: "A hollowed loaf filled with warmly spiced curry."
+      },
+      {
+        name: "Bobotie", cuisine: "South Africa", category: "main",
+        description: "A gently spiced baked mince dish topped with a savory egg custard."
+      },
+      {
+        name: "Suya", cuisine: "Nigeria", category: "starter",
+        description: "Spiced grilled skewers traditionally served with fresh onion and tomato."
+      },
+      {
+        name: "Egusi soup", cuisine: "Nigeria", category: "main",
+        description: "A rich soup thickened with ground melon seeds and cooked with greens."
+      },
+      {
+        name: "Waakye", cuisine: "Ghana", category: "main",
+        description: "Rice and beans cooked together and served with flavorful sides."
+      },
+      {
+        name: "Thieboudienne", cuisine: "Senegal", category: "main",
+        description: "Fish and vegetables served with rice cooked in a seasoned tomato broth."
+      },
+      {
+        name: "Ful medames", cuisine: "Egypt", category: "main",
+        description: "Slow-cooked fava beans dressed with olive oil, lemon, and herbs."
+      },
+      {
+        name: "Doro wat", cuisine: "Ethiopia", category: "main",
+        description: "Chicken simmered in a deeply spiced onion sauce, often served with injera."
+      },
+      {
+        name: "Mansaf", cuisine: "Jordan", category: "main",
+        description: "A celebratory dish of lamb, rice, and tangy yogurt sauce."
+      },
+      {
+        name: "Kabsa", cuisine: "Saudi Arabia", category: "main",
+        description: "Spiced rice served with roasted or braised meat."
+      },
+      {
+        name: "Hummus", cuisine: "Levant", category: "starter",
+        description: "A smooth chickpea and tahini dip finished with lemon and olive oil."
+      },
+      {
+        name: "Fattoush", cuisine: "Levant", category: "starter",
+        description: "A fresh salad with crisp vegetables, herbs, and toasted flatbread."
+      },
+      {
+        name: "Dolma", cuisine: "Turkey", category: "starter",
+        description: "Grape leaves or vegetables filled with seasoned rice and herbs."
+      },
+      {
+        name: "Lahmacun", cuisine: "Turkey", category: "main",
+        description: "Thin flatbread topped with a savory mixture of vegetables and spiced meat."
+      },
+      {
+        name: "Knafeh", cuisine: "Levant", category: "dessert",
+        description: "A crisp, syrup-sweet pastry layered with soft cheese or cream."
+      },
+      {
+        name: "Poutine", cuisine: "Canada", category: "main",
+        description: "Golden fries topped with cheese curds and warm gravy."
+      },
+      {
+        name: "Jambalaya", cuisine: "United States", category: "main",
+        description: "A Louisiana rice dish cooked with vegetables, spices, and optional meat or seafood."
+      },
+      {
+        name: "Gumbo", cuisine: "United States", category: "main",
+        description: "A hearty Louisiana stew with a dark roux, vegetables, and seafood or meat."
+      },
+      {
+        name: "Clam chowder", cuisine: "United States", category: "main",
+        description: "A creamy soup with clams, potatoes, and gentle seasoning."
+      },
+      {
+        name: "Pollo a la brasa", cuisine: "Peru", category: "main",
+        description: "Peruvian-style roast chicken served with potatoes and aji sauce."
+      },
+      {
+        name: "Lomo saltado", cuisine: "Peru", category: "main",
+        description: "Stir-fried beef with tomato, onion, and fries, served with rice."
+      },
+      {
+        name: "Pupusas", cuisine: "El Salvador", category: "main",
+        description: "Griddled corn cakes filled with cheese, beans, or seasoned meat."
+      },
+      {
+        name: "Gallo pinto", cuisine: "Costa Rica", category: "main",
+        description: "A classic rice and black bean dish served for breakfast or alongside other meals."
+      },
+      {
+        name: "Bandeja paisa", cuisine: "Colombia", category: "main",
+        description: "A generous platter of beans, rice, arepa, avocado, and assorted toppings."
+      },
+      {
+        name: "Sancocho", cuisine: "Dominican Republic", category: "main",
+        description: "A hearty stew of root vegetables, herbs, and a choice of meats."
+      },
+      {
+        name: "Mofongo", cuisine: "Puerto Rico", category: "main",
+        description: "Mashed fried plantain with garlic, often served with broth or a savory filling."
+      },
+      {
+        name: "Pozole", cuisine: "Mexico", category: "main",
+        description: "A hominy stew with a choice of meat and fresh garnishes."
+      },
+      {
+        name: "Enchiladas", cuisine: "Mexico", category: "main",
+        description: "Filled corn tortillas covered in chili sauce and baked or served warm."
+      },
+      {
+        name: "Guatemalan tamales", cuisine: "Guatemala", category: "main",
+        description: "Seasoned corn dough with a savory filling, traditionally wrapped and steamed."
+      },
+      {
+        name: "Chile relleno", cuisine: "Mexico", category: "main",
+        description: "A roasted pepper filled with cheese or savory filling and served with sauce."
+      },
+      {
+        name: "Pão de queijo", cuisine: "Brazil", category: "starter",
+        description: "Chewy baked cheese rolls made with cassava starch."
+      },
+      {
+        name: "Brigadeiro", cuisine: "Brazil", category: "dessert",
+        description: "Rich chocolate truffles rolled in chocolate sprinkles."
+      },
+      {
+        name: "Alfajores", cuisine: "Argentina", category: "dessert",
+        description: "Tender sandwich cookies filled with dulce de leche."
+      },
+      {
+        name: "Tres leches cake", cuisine: "Latin America", category: "dessert",
+        description: "A light sponge cake soaked in three kinds of milk and topped with cream."
+      },
+      {
+        name: "Key lime pie", cuisine: "United States", category: "dessert",
+        description: "A tangy citrus custard pie with a crumb crust."
+      },
+      {
+        name: "Pavlova", cuisine: "Australia and New Zealand", category: "dessert",
+        description: "A crisp meringue dessert with a soft center, cream, and fresh fruit."
+      },
+      {
+        name: "Lamingtons", cuisine: "Australia", category: "dessert",
+        description: "Sponge cake squares coated in chocolate and coconut."
+      },
+      {
+        name: "Australian meat pie", cuisine: "Australia", category: "main",
+        description: "A hand-sized pastry pie filled with savory meat and gravy."
+      }
+    ];
+
+    const MAX_DISHES = 10000;
+    const PAGE_SIZE = 30;
+    const STORAGE_KEY = "master-chef-catalog-v1";
+    const categoryLabels = {
+      starter: "To begin",
+      main: "Main course",
+      dessert: "Something sweet",
+      other: "Other"
+    };
+    const menuGrid = document.querySelector("#menu-grid");
+    const filterButtons = document.querySelectorAll(".filter-button");
+    const searchInput = document.querySelector("#menu-search");
+    const resultsCount = document.querySelector("#results-count");
+    const loadMoreButton = document.querySelector("#load-more");
+    const catalogStatus = document.querySelector("#catalog-status");
+    const importInput = document.querySelector("#dish-import");
+    let catalogDishes = sampleDishes;
+    let activeCategory = "all";
+    let visibleLimit = PAGE_SIZE;
+
+    function normalizeCatalog(data) {
+      const entries = Array.isArray(data) ? data : data && Array.isArray(data.dishes) ? data.dishes : null;
+      if (!entries) throw new Error("JSON must be a dish array or an object containing a dishes array.");
+      if (entries.length === 0) throw new Error("The catalog must contain at least one dish.");
+      if (entries.length > MAX_DISHES) throw new Error(`The catalog limit is ${MAX_DISHES.toLocaleString()} dishes.`);
+
+      return entries.map((dish, index) => {
+        if (!dish || typeof dish !== "object" || Array.isArray(dish)) {
+          throw new Error(`Dish ${index + 1} must be an object.`);
+        }
+        const requiredText = (key) => {
+          if (typeof dish[key] !== "string" || !dish[key].trim()) {
+            throw new Error(`Dish ${index + 1} needs a non-empty "${key}" field.`);
+          }
+          return dish[key].trim();
+        };
+        const optionalText = (key) => {
+          if (dish[key] === undefined || dish[key] === null) return "";
+          if (typeof dish[key] !== "string") throw new Error(`Dish ${index + 1} has an invalid "${key}" field.`);
+          return dish[key].trim();
+        };
+        const category = typeof dish.category === "string" && dish.category.trim()
+          ? dish.category.trim().toLowerCase()
+          : "other";
+        if (!Object.prototype.hasOwnProperty.call(categoryLabels, category)) {
+          throw new Error(`Dish ${index + 1} has an invalid category. Use starter, main, dessert, or other.`);
+        }
+        const tags = dish.tags === undefined ? [] : dish.tags;
+        if (!Array.isArray(tags) || tags.some((tag) => typeof tag !== "string")) {
+          throw new Error(`Dish ${index + 1} has invalid tags; tags must be an array of text.`);
+        }
+        return {
+          name: requiredText("name"),
+          cuisine: requiredText("cuisine"),
+          description: requiredText("description"),
+          category,
+          label: optionalText("label") || categoryLabels[category],
+          price: optionalText("price"),
+          photoSearch: optionalText("photoSearch"),
+          ingredients: optionalText("ingredients"),
+          process: optionalText("process"),
+          tags: tags.map((tag) => tag.trim()).filter(Boolean)
+        };
+      });
+    }
+
+    function makeElement(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text) element.textContent = text;
+      return element;
+    }
+
+    const photoCache = new Map();
+    const photoQueue = [];
+    const pendingPhotoRequests = new WeakMap();
+    let activePhotoRequests = 0;
+    const photoObserver = "IntersectionObserver" in window
+      ? new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          enqueuePhoto(pendingPhotoRequests.get(entry.target));
+        });
+      }, { rootMargin: "250px" })
+      : null;
+
+    function photoKey(name, cuisine) {
+      return `${name}|${cuisine}`.toLocaleLowerCase();
+    }
+
+    function photoSearchTerms(request) {
+      const dishAndCuisine = request.cuisine === "House menu"
+        ? request.name
+        : `${request.name} ${request.cuisine}`;
+      return [...new Set([
+        request.photoSearch,
+        `${dishAndCuisine} food`,
+        `${request.name} food`
+      ].filter(Boolean).map((term) => `${term} filetype:bitmap`))];
+    }
+
+    function showPhotoFailure(request) {
+      request.image.hidden = true;
+      request.caption.replaceChildren(makeElement("span", "", "Photo unavailable. "));
+      const searchLink = makeElement("a", "", "Search Wikimedia Commons");
+      searchLink.href = `https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(photoSearchTerms(request)[0].replace(/ filetype:bitmap$/, ""))}`;
+      searchLink.target = "_blank";
+      searchLink.rel = "noopener noreferrer";
+      request.caption.append(searchLink);
+    }
+
+    function showPhoto(request, photo) {
+      request.image.alt = `Photo of ${request.name} from ${request.cuisine}`;
+      request.image.onerror = () => showPhotoFailure(request);
+      request.image.src = photo.thumbnail;
+      request.image.hidden = false;
+      request.caption.replaceChildren();
+      const credit = makeElement("a", "", `Photo: ${photo.artist} · ${photo.license} · Wikimedia Commons`);
+      credit.href = photo.pageUrl;
+      credit.target = "_blank";
+      credit.rel = "noopener noreferrer";
+      request.caption.append(credit);
+    }
+
+    async function fetchDishPhoto(request) {
+      try {
+        let image;
+        for (const search of photoSearchTerms(request)) {
+          const params = new URLSearchParams({
+            action: "query",
+            generator: "search",
+            gsrsearch: search,
+            gsrnamespace: "6",
+            gsrlimit: "1",
+            prop: "imageinfo",
+            iiprop: "url|extmetadata",
+            iiurlwidth: "640",
+            format: "json",
+            origin: "*"
+          });
+          const response = await fetch(`https://commons.wikimedia.org/w/api.php?${params}`);
+          if (!response.ok) throw new Error(`Wikimedia returned HTTP ${response.status}.`);
+          const result = await response.json();
+          if (result.error) throw new Error(result.error.info || "Wikimedia image search failed.");
+          const page = Object.values(result.query?.pages || {})[0];
+          image = page?.imageinfo?.[0];
+          if (image?.thumburl && image.descriptionurl) break;
+        }
+        if (!image?.thumburl || !image.descriptionurl) throw new Error("No matching image was found.");
+
+        const metadata = image.extmetadata || {};
+        const artist = (metadata.Artist?.value || "Creator not listed")
+          .replace(/<[^>]*>/g, "")
+          .replace(/&amp;/g, "&")
+          .trim();
+        const photo = {
+          thumbnail: image.thumburl,
+          pageUrl: image.descriptionurl,
+          artist: artist || "Creator not listed",
+          license: metadata.LicenseShortName?.value || "See license details"
+        };
+        photoCache.set(request.key, photo);
+        showPhoto(request, photo);
+      } catch (error) {
+        photoCache.set(request.key, { unavailable: true });
+        showPhotoFailure(request);
+      }
+    }
+
+    function enqueuePhoto(request) {
+      if (!request) return;
+      request.key = photoKey(request.name, request.cuisine);
+      const cachedPhoto = photoCache.get(request.key);
+      if (cachedPhoto) {
+        if (cachedPhoto.unavailable) showPhotoFailure(request);
+        else showPhoto(request, cachedPhoto);
+        return;
+      }
+      photoQueue.push(request);
+      processPhotoQueue();
+    }
+
+    function processPhotoQueue() {
+      while (activePhotoRequests < 4 && photoQueue.length) {
+        const request = photoQueue.shift();
+        activePhotoRequests++;
+        fetchDishPhoto(request).finally(() => {
+          activePhotoRequests--;
+          processPhotoQueue();
+        });
+      }
+    }
+
+    function renderMenu() {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      const matchingDishes = catalogDishes.filter((dish) => {
+        const matchesCategory = activeCategory === "all" || dish.category === activeCategory;
+        const searchText = `${dish.name} ${dish.cuisine} ${dish.description}`.toLocaleLowerCase();
+        return matchesCategory && (!query || searchText.includes(query));
+      });
+      const page = matchingDishes.slice(0, visibleLimit);
+      menuGrid.replaceChildren();
+
+      page.forEach((dish) => {
+        const card = makeElement("article", "dish-card");
+        const photo = makeElement("figure", "dish-photo");
+        const image = makeElement("img", "");
+        image.alt = `Photo of ${dish.name} from ${dish.cuisine}`;
+        image.loading = "lazy";
+        image.hidden = true;
+        const caption = makeElement("figcaption", "photo-caption", "Loading dish photo…");
+        photo.append(image, caption);
+        card.append(photo);
+        const imageRequest = { name: dish.name, cuisine: dish.cuisine, photoSearch: dish.photoSearch || "", image, caption };
+        const cachedPhoto = photoCache.get(photoKey(dish.name, dish.cuisine));
+        if (cachedPhoto) {
+          if (cachedPhoto.unavailable) showPhotoFailure(imageRequest);
+          else showPhoto(imageRequest, cachedPhoto);
+        } else if (photoObserver) {
+          pendingPhotoRequests.set(photo, imageRequest);
+          photoObserver.observe(photo);
+        } else {
+          enqueuePhoto(imageRequest);
+        }
+
+        const top = makeElement("div", "dish-top");
+        const titleGroup = makeElement("div");
+        titleGroup.append(makeElement("span", "dish-category", dish.label || categoryLabels[dish.category]));
+        titleGroup.append(makeElement("h3", "dish-name", dish.name));
+        top.append(titleGroup);
+        if (dish.price) top.append(makeElement("span", "price", dish.price));
+        card.append(top);
+        card.append(makeElement("p", "dish-description", dish.description));
+
+        const meta = makeElement("div", "dish-meta");
+        meta.append(makeElement("span", "tag", dish.cuisine));
+        (dish.tags || []).forEach((tag) => meta.append(makeElement("span", "tag", tag)));
+        card.append(meta);
+
+        if (dish.ingredients || dish.process) {
+          const details = makeElement("details");
+          details.append(makeElement("summary", "", "Ingredients & cooking process"));
+          if (dish.ingredients) {
+            const ingredients = makeElement("div", "process");
+            ingredients.append(makeElement("strong", "", "Ingredients: "));
+            ingredients.append(document.createTextNode(dish.ingredients));
+            details.append(ingredients);
+          }
+          if (dish.process) {
+            const process = makeElement("div", "process");
+            process.append(makeElement("strong", "", "How we make it: "));
+            process.append(document.createTextNode(dish.process));
+            details.append(process);
+          }
+          card.append(details);
+        }
+        menuGrid.append(card);
+      });
+
+      resultsCount.textContent = matchingDishes.length
+        ? `Showing ${page.length} of ${matchingDishes.length.toLocaleString()} matching dishes · ${catalogDishes.length.toLocaleString()} in catalog`
+        : "No dishes match your search. Try another dish name or cuisine.";
+      loadMoreButton.hidden = matchingDishes.length <= visibleLimit;
+    }
+
+    function loadSavedCatalog() {
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (!saved) return;
+        catalogDishes = normalizeCatalog(JSON.parse(saved));
+        catalogStatus.textContent = `Loaded ${catalogDishes.length.toLocaleString()} saved dishes from this browser.`;
+      } catch (error) {
+        catalogStatus.textContent = `Could not load the saved catalog (${error.message}). Showing the sample dishes instead.`;
+      }
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.filter;
+        visibleLimit = PAGE_SIZE;
+        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        renderMenu();
+      });
+    });
+    searchInput.addEventListener("input", () => {
+      visibleLimit = PAGE_SIZE;
+      renderMenu();
+    });
+    loadMoreButton.addEventListener("click", () => {
+      visibleLimit += PAGE_SIZE;
+      renderMenu();
+    });
+    importInput.addEventListener("change", async () => {
+      const file = importInput.files[0];
+      if (!file) return;
+      try {
+        const imported = normalizeCatalog(JSON.parse(await file.text()));
+        catalogDishes = imported;
+        activeCategory = "all";
+        visibleLimit = PAGE_SIZE;
+        searchInput.value = "";
+        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item.dataset.filter === "all")));
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(catalogDishes));
+          catalogStatus.textContent = `Imported and saved ${catalogDishes.length.toLocaleString()} dishes in this browser.`;
+        } catch (error) {
+          catalogStatus.textContent = `Imported ${catalogDishes.length.toLocaleString()} dishes for this session, but browser storage failed (${error.message}). Export a backup before leaving.`;
+        }
+        renderMenu();
+      } catch (error) {
+        catalogStatus.textContent = `Could not import the catalog: ${error.message}`;
+      } finally {
+        importInput.value = "";
+      }
+    });
+    document.querySelector("#export-dishes").addEventListener("click", () => {
+      const file = new Blob([JSON.stringify({ dishes: catalogDishes }, null, 2)], { type: "application/json" });
+      const downloadUrl = URL.createObjectURL(file);
+      const link = makeElement("a");
+      link.href = downloadUrl;
+      link.download = "opal-dining-dishes.json";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+      catalogStatus.textContent = `Exported ${catalogDishes.length.toLocaleString()} dishes as JSON.`;
+    });
+    loadSavedCatalog();
+    renderMenu();
+
+    const navToggle = document.querySelector(".nav-toggle");
+    const navigation = document.querySelector("#primary-navigation");
+    navToggle.addEventListener("click", () => {
+      const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", String(!isOpen));
+      navigation.classList.toggle("is-open", !isOpen);
+    });
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a, .nav-share")) {
+        navToggle.setAttribute("aria-expanded", "false");
+        navigation.classList.remove("is-open");
+      }
+    });
+
+    const shareButton = document.querySelector("#share-button");
+    const shareStatus = document.querySelector("#share-status");
+    let shareStatusTimeout;
+
+    function showShareStatus(message) {
+      shareStatus.textContent = message;
+      shareStatus.hidden = false;
+      clearTimeout(shareStatusTimeout);
+      shareStatusTimeout = setTimeout(() => {
+        shareStatus.hidden = true;
+      }, 6000);
+    }
+
+    async function copyPageUrl(url) {
+      let clipboardError;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(url);
+          return;
+        } catch (error) {
+          clipboardError = error;
+        }
+      }
+
+      const temporaryInput = document.createElement("textarea");
+      temporaryInput.value = url;
+      temporaryInput.setAttribute("readonly", "");
+      temporaryInput.style.position = "fixed";
+      temporaryInput.style.opacity = "0";
+      document.body.append(temporaryInput);
+      temporaryInput.select();
+      const copied = document.execCommand("copy");
+      temporaryInput.remove();
+      if (!copied) {
+        const detail = clipboardError instanceof Error ? ` (${clipboardError.message})` : "";
+        throw new Error(`Clipboard access was denied${detail}.`);
+      }
+    }
+
+    shareButton.addEventListener("click", async () => {
+      if (window.location.protocol === "file:") {
+        showShareStatus("Publish the website first; a local file link will not open for other people.");
+        return;
+      }
+
+      const shareData = {
+        title: document.title,
+        text: "Explore Opal Dining — dishes from around the world.",
+        url: window.location.href
+      };
+      try {
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            showShareStatus("Thanks for sharing Opal Dining.");
+            return;
+          } catch (error) {
+            if (error.name === "AbortError") {
+              showShareStatus("Sharing cancelled.");
+              return;
+            }
+          }
+        }
+        await copyPageUrl(window.location.href);
+        showShareStatus("Website link copied. Share it with your friends.");
+      } catch (error) {
+        showShareStatus(`Could not share the link (${error.message}). Copy it from your browser address bar.`);
+      }
+    });
+
+    const dateInput = document.querySelector("#booking-date");
+    const today = new Date();
+    today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    dateInput.min = today.toISOString().slice(0, 10);
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    document.querySelector("#booking-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.querySelector("#form-status").textContent = "This demo did not send a reservation. Connect the form to a booking service to receive requests.";
+    });
+  </script>
+</body>
+</html>
